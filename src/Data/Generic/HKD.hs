@@ -40,7 +40,7 @@ import qualified Data.Generics.Product as G
 -- any @f@-wrapped field.
 --
 -- >>> :set -XDataKinds -XDeriveGeneric -XTypeApplications
--- >>> import Control.Lens ((&), (.~))
+-- >>> import Control.Lens ((&), (.~), (^.))
 -- >>> import Data.Monoid (Last)
 -- >>> import GHC.Generics
 --
@@ -62,9 +62,9 @@ import qualified Data.Generics.Product as G
 -- ... and then try to access a field that isn't there, we get a friendly
 -- message to point us in the right direction:
 --
--- >>> total & field @"oops" .~ pure ()
+-- >>> total ^. field @"oops"
 -- ...
--- ... error:
+-- ... error: ...
 -- ... The type HKD User Last does not contain a field named 'oops'.
 -- ...
 field
@@ -90,7 +90,7 @@ field
 -- >>> import Data.Generic.HKD.Construction
 -- >>> deconstruct ((), True) ^. position @4
 -- ...
--- ... error:
+-- ... error: ...
 -- ... The type HKD ((), Bool) f does not contain a field at position 4
 -- ...
 position
